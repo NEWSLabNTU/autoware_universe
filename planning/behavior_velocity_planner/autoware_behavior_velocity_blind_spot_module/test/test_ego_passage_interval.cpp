@@ -125,7 +125,7 @@ std::optional<std::pair<double, double>> ego_passage_interval(const TurnDirectio
   return autoware::behavior_velocity_planner::compute_ego_passage_time_interval(
     ego_future_profile<FuturePosition>(direction), ego_footprint(),
     straight_line_after_entry(direction, ego_straight_offset),
-    straight_line_after_entry(direction, blind_boundary_offset), direction);
+    straight_line_after_entry(direction, blind_boundary_offset));
 }
 
 std::optional<std::pair<double, double>> experimental_ego_passage_interval(
@@ -139,7 +139,7 @@ std::optional<std::pair<double, double>> experimental_ego_passage_interval(
   const auto interval =
     autoware::behavior_velocity_planner::experimental::compute_ego_passage_time_interval(
       profile, ego_footprint(), straight_line_after_entry(direction, ego_straight_offset),
-      straight_line_after_entry(direction, blind_boundary_offset), direction);
+      straight_line_after_entry(direction, blind_boundary_offset));
   if (!interval) {
     return std::nullopt;
   }
